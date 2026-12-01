@@ -1,0 +1,160 @@
+# Cybersecurity Engineering Portfolio
+
+A professional portfolio of six independent, practical cybersecurity engineering
+projects — SOC operations, detection engineering, incident response and forensics,
+Python security automation, Azure cloud security, and AI-assisted SOC automation.
+
+**Owner:** Mizanur Rahman — Cybersecurity professional
+**Certifications:** CompTIA Security+ · CEH · CCNA
+**Status:** All 6 projects + central portfolio built locally and READY FOR APPROVAL (2026-12-01). Not published — awaiting your approval + `gh auth login`.
+Repositories are not yet published to GitHub; publication requires the owner's approval.
+
+> **A note on honesty.** Every project states plainly what it is: what was implemented
+> and tested, what is documentation only, what is simulated with synthetic data, and
+> what is planned. Nothing here claims production use, live-environment testing, or
+> results that were not measured. See `ROADMAP.md` (portfolio root) and each project's
+> `TESTING.md` for the classification of every feature.
+
+## Projects at a Glance
+
+| # | Project | Repository | Focus | Status |
+|---|---|---|---|---|
+| 1 | SOC Operations and Incident Response Playbooks | [SOC-Operations-and-Playbooks](https://github.com/mizanurhtx/SOC-Operations-and-Playbooks) | 12 incident response playbooks, templates, severity & escalation matrices | In development |
+| 2 | SIEM Detection Engineering and Threat Hunting | [SIEM-Detection-Engineering](https://github.com/mizanurhtx/SIEM-Detection-Engineering) | Sigma rules, CrowdStrike LogScale queries, threat hunts, synthetic test data | Planning |
+| 3 | Incident Response and Digital Forensics Lab | [Incident-Response-and-DFIR-Lab](https://github.com/mizanurhtx/Incident-Response-and-DFIR-Lab) | 8 investigation scenarios with synthetic evidence and timelines | Planning |
+| 4 | Python Security Automation | [Python-Security-Automation](https://github.com/mizanurhtx/Python-Security-Automation) | 6 defensive Python tools, pytest suite, CI | Planning |
+| 5 | Azure and Entra ID Cloud Security Lab | [Azure-Cloud-Security-Lab](https://github.com/mizanurhtx/Azure-Cloud-Security-Lab) | Landing-zone design, identity security, IaC, policy | Planning |
+| 6 | AI Cybersecurity and SOC Automation | [AI-Cybersecurity-Automation](https://github.com/mizanurhtx/AI-Cybersecurity-Automation) | Alert summarisation, phishing analysis, enrichment, human-in-the-loop orchestration | Implemented and tested (local) |
+
+Repository links use `https://github.com/mizanurhtx/…` as a placeholder — replace
+`mizanurhtx` with the real GitHub username at publication time. Local copies of the
+finished projects live in this workspace under `../SOC-Operations-and-Playbooks/`
+and the sibling project folders as they are built.
+
+## Architecture
+
+The six projects are conceptually connected but independently usable. A detection
+from Project 2 can trigger a playbook from Project 1; a scenario from Project 3
+can be investigated with the tools from Project 4; the AI modules in Project 6
+assist — never replace — the analyst workflow defined in Project 1.
+
+```mermaid
+flowchart TD
+    A[Telemetry: EDR, email gateway, IdP, firewall, DNS] --> B[Project 2: Detection Engineering]
+    B --> C{Alert triaged}
+    C -->|Incident| D[Project 1: SOC Playbooks]
+    C -->|Hunt| E[Project 2: Threat Hunts]
+    D --> F[Project 3: IR & DFIR Lab scenarios]
+    D --> G[Project 4: Python automation tools]
+    D --> H[Project 6: AI-assisted analysis]
+    H --> I[Human analyst review & approval]
+    I --> D
+    J[Project 5: Azure & Entra ID security] --> A
+    J --> D
+```
+
+## Project Summaries
+
+### Project 1 — SOC Operations and Incident Response Playbooks
+
+Twelve detailed, operationally realistic playbooks covering phishing, business email
+compromise, malware, ransomware, suspicious PowerShell, brute force, account
+compromise, privilege escalation, suspicious outbound traffic, exploited
+vulnerabilities, suspicious DNS, and data exfiltration. Each playbook follows a
+24-section structure aligned to NIST SP 800-61 Rev. 3, with MITRE ATT&CK mappings,
+severity classification, decision trees, and evidence-preservation guidance, plus
+incident templates, a severity matrix, an escalation matrix, and three synthetic
+sample cases.
+
+### Project 2 — SIEM Detection Engineering and Threat Hunting
+
+Reusable, documented detections in Sigma, CrowdStrike LogScale (CQL — only where
+syntax is verifiable against public documentation), and generic SIEM form, across
+15 detection categories, with threat-hunting hypotheses mapped to MITRE ATT&CK,
+synthetic logs, and automated tests for positive, negative, and malformed cases.
+
+### Project 3 — Incident Response and Digital Forensics Lab
+
+An isolated, repeatable lab with eight realistic scenarios — phishing to credential
+compromise, endpoint malware, PowerShell abuse, simulated ransomware, suspicious
+outbound connections, privilege escalation, cloud sign-in abuse, and exfiltration —
+each with synthetic evidence, timelines, root-cause analysis, and a final report.
+
+### Project 4 — Python Security Automation
+
+Six defensive Python tools: file-hash calculator, IOC extractor, log analyser,
+IP-reputation enrichment (local mode, no API key required), security report
+generator, and file-integrity monitoring. Standard library first, pytest, Ruff,
+Bandit, and GitHub Actions CI. Windows-compatible with PowerShell instructions.
+
+### Project 5 — Azure and Entra ID Cloud Security Lab
+
+Secure Azure landing-zone design, Entra ID identity architecture, least-privilege
+RBAC, MFA and Conditional Access design, Privileged Identity Management, Defender
+for Cloud monitoring, network segmentation, and Infrastructure as Code
+(Terraform/Bicep/Azure Policy) with secure defaults — designed to be usable without
+an enterprise tenant and without deploying paid resources.
+
+### Project 6 — AI Cybersecurity and SOC Automation
+
+Practical AI-assisted SOC workflows — alert summarisation, phishing analysis, threat
+intelligence enrichment, incident-report generation, investigation assistance, and a
+controlled orchestration workflow — with JSON schema validation, prompt templates,
+audit logging, prompt-injection defences, and a documented human-in-the-loop
+approval model. No autonomous destructive actions, ever.
+
+## Skills Demonstrated
+
+- SOC operations, triage, and incident response (NIST SP 800-61 Rev. 3)
+- Detection engineering: Sigma, LogScale/CQL, MITRE ATT&CK mapping
+- Endpoint protection: CrowdStrike Falcon, Microsoft Defender
+- Identity & cloud security: Microsoft Entra ID, Azure, Defender for Cloud
+- Vulnerability management: Tenable
+- Email & network security: Proofpoint, Cisco Umbrella, Palo Alto Networks
+- Python security automation, testing, and CI
+- AI-assisted security workflows with human oversight
+
+## Repository Structure
+
+```
+Cybersecurity-Engineering-Portfolio/
+├── README.md          # this file
+├── LICENSE            # MIT
+├── SECURITY.md
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+└── SOURCES.md         # authoritative references with verification dates
+```
+
+Each project repository follows the same conventions, adapted to its content.
+
+## How to Use This Portfolio
+
+- **Recruiters / hiring managers:** start with the project summaries above, then open
+  Project 1 — it is the most complete today and shows the working standard.
+- **Engineers:** each repository is self-contained; clone one and follow its README.
+- **Reproducibility:** everything runs on free tools with synthetic data. No licences,
+  tenants, or paid services are required to read, review, or run the local tooling.
+
+## Testing and Status
+
+Each project carries a `TESTING.md` stating what was checked and classifying every
+feature as *implemented and tested*, *implemented but not fully tested*,
+*documentation only*, *simulated*, *planned*, or *blocked*. Project 1's playbooks
+are **documentation only** (reviewed, not exercised in a live incident) — that is
+stated in each playbook, not hidden.
+
+## Security
+
+See [SECURITY.md](SECURITY.md). No secrets, credentials, real personal data, or
+employer information are included anywhere in this portfolio. All logs, accounts,
+hosts, and indicators are synthetic.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## References
+
+See [SOURCES.md](SOURCES.md) for the authoritative sources behind this portfolio,
+each with publisher, URL, relevant section, and verification date (2026-12-01).
