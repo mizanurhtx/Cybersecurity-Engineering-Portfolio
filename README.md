@@ -19,17 +19,16 @@ Repositories are not yet published to GitHub; publication requires the owner's a
 
 | # | Project | Repository | Focus | Status |
 |---|---|---|---|---|
-| 1 | SOC Operations and Incident Response Playbooks | [SOC-Operations-and-Playbooks](https://github.com/mizanurhtx/SOC-Operations-and-Playbooks) | 12 incident response playbooks, templates, severity & escalation matrices | In development |
-| 2 | SIEM Detection Engineering and Threat Hunting | [SIEM-Detection-Engineering](https://github.com/mizanurhtx/SIEM-Detection-Engineering) | Sigma rules, CrowdStrike LogScale queries, threat hunts, synthetic test data | Planning |
-| 3 | Incident Response and Digital Forensics Lab | [Incident-Response-and-DFIR-Lab](https://github.com/mizanurhtx/Incident-Response-and-DFIR-Lab) | 8 investigation scenarios with synthetic evidence and timelines | Planning |
-| 4 | Python Security Automation | [Python-Security-Automation](https://github.com/mizanurhtx/Python-Security-Automation) | 6 defensive Python tools, pytest suite, CI | Planning |
-| 5 | Azure and Entra ID Cloud Security Lab | [Azure-Cloud-Security-Lab](https://github.com/mizanurhtx/Azure-Cloud-Security-Lab) | Landing-zone design, identity security, IaC, policy | Planning |
-| 6 | AI Cybersecurity and SOC Automation | [AI-Cybersecurity-Automation](https://github.com/mizanurhtx/AI-Cybersecurity-Automation) | Alert summarisation, phishing analysis, enrichment, human-in-the-loop orchestration | Implemented and tested (local) |
+| 1 | SOC Operations and Incident Response Playbooks | [SOC-Operations-and-Playbooks](https://github.com/mizanurhtx/SOC-Operations-and-Playbooks) | 12 incident response playbooks, templates, severity & escalation matrices | Published — CI + playbook validator, 7 tests |
+| 2 | SIEM Detection Engineering and Threat Hunting | [SIEM-Detection-Engineering](https://github.com/mizanurhtx/SIEM-Detection-Engineering) | Sigma rules, CrowdStrike LogScale queries, threat hunts, synthetic test data | Published — CI + Sigma validator, 10 tests |
+| 3 | Incident Response and Digital Forensics Lab | [Incident-Response-and-DFIR-Lab](https://github.com/mizanurhtx/Incident-Response-and-DFIR-Lab) | 8 investigation scenarios with synthetic evidence and timelines | Published — CI + timeline builder, 6 tests |
+| 4 | Python Security Automation | [Python-Security-Automation](https://github.com/mizanurhtx/Python-Security-Automation) | 6 defensive Python tools, pytest suite, CI | Published — 53 tests, Ruff & Bandit clean |
+| 5 | Azure and Entra ID Cloud Security Lab | [Azure-Cloud-Security-Lab](https://github.com/mizanurhtx/Azure-Cloud-Security-Lab) | Landing-zone design, identity security, IaC, policy | Published — CI + policy validator, 8 tests |
+| 6 | AI Cybersecurity and SOC Automation | [AI-Cybersecurity-Automation](https://github.com/mizanurhtx/AI-Cybersecurity-Automation) | Alert summarisation, phishing analysis, enrichment, human-in-the-loop orchestration | Published — 38 tests, evaluation 20/20 |
+| 7 | SOC Operations Dashboard | [SOC-Operations-Dashboard](https://github.com/mizanurhtx/SOC-Operations-Dashboard) | Flask alert-queue dashboard: KPIs, filters, alert detail, 200 synthetic alerts | Published — 14 tests, CI |
 
-Repository links use `https://github.com/mizanurhtx/…` as a placeholder — replace
-`mizanurhtx` with the real GitHub username at publication time. Local copies of the
-finished projects live in this workspace under `../SOC-Operations-and-Playbooks/`
-and the sibling project folders as they are built.
+All seven projects are live on GitHub under [mizanurhtx](https://github.com/mizanurhtx).
+Local copies live in this workspace under the sibling project folders.
 
 ## Architecture
 

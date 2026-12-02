@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cybersecurity engineering portfolio of Mizanur Rahman — SOC operations, detection engineering, incident response, Python automation, Azure security, and AI-assisted SOC workflows.">
+  <title>Mizanur Rahman — Cybersecurity Engineering Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="nav-brand" href="#top">Mizanur Rahman</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="hero-kicker">Cybersecurity Engineering Portfolio</p>
+    <h1>Mizanur Rahman</h1>
+    <p class="hero-title">SOC Operations &middot; Incident Response &middot; Detection Engineering &middot; Cloud Security &middot; Security Automation</p>
+    <p class="hero-summary">Cybersecurity professional with 10+ years of IT and security experience, focused on security operations, incident response, security monitoring, endpoint protection, vulnerability management, network security, and enterprise security. Building toward Cybersecurity Engineering, Tier 2/3 SOC, Detection Engineering, Cloud Security, and AI Cybersecurity Automation roles.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View the projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/mrahmanhtx">LinkedIn</a>
+      <a class="btn" href="https://github.com/mizanurhtx">GitHub</a>
+    </div>
+    <ul class="hero-facts">
+      <li><strong>7</strong> repositories</li>
+      <li><strong>6</strong> core projects</li>
+      <li><strong>Security+</strong> &middot; <strong>CEH</strong> &middot; <strong>CCNA</strong></li>
+      <li>Houston, TX</li>
+    </ul>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About</h2>
+    <p>I work in security operations: triage, investigation, containment, and recovery — and I build the tooling and documentation that makes that work repeatable. This portfolio is the record of that work. Every project states plainly what it is: what was implemented and tested, what is documentation only, what is simulated with synthetic data, and what is still planned. Nothing here claims production use, live-environment testing, or results that were not measured.</p>
+    <p>The six core projects connect but stand alone. A detection from the SIEM project can trigger a playbook from the SOC project; a scenario from the DFIR lab can be investigated with the Python tools; the AI modules assist — never replace — the analyst workflow the playbooks define.</p>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <p class="section-intro">Seven repositories. Seven finished projects. All code, rules, and documentation are open on GitHub.</p>
+
+    <div class="project-grid">
+
+      <article class="project-card">
+        <h3><a href="https://github.com/mizanurhtx/SOC-Operations-and-Playbooks">SOC Operations and Incident Response Playbooks</a></h3>
+        <p>Twelve detailed incident response playbooks covering phishing, business email compromise, malware, ransomware, suspicious PowerShell, brute force, account compromise, privilege escalation, suspicious outbound traffic, exploited vulnerabilities, suspicious DNS, and data exfiltration. Each playbook follows the same 24-section structure, maps to MITRE ATT&CK, and aligns to NIST SP 800-61 Rev. 3. Includes severity and escalation matrices, five templates, and three synthetic training cases.</p>
+        <ul class="tags">
+          <li>SOC</li><li>Incident Response</li><li>NIST SP 800-61</li><li>MITRE ATT&amp;CK</li>
+        </ul>
+        <p class="project-status">Documentation — reviewed, not exercised in a live incident. Structure-checked in CI.</p>
+      </article>
+
+      <article class="project-card">
+        <h3><a href="https://github.com/mizanurhtx/SIEM-Detection-Engineering">SIEM Detection Engineering and Threat Hunting</a></h3>
+        <p>15 Sigma detection rules covering credential access, execution, persistence, lateral movement, command-and-control, exfiltration, and defence evasion; six hypothesis-driven threat hunts; five synthetic JSONL log datasets with true-positive and benign events; and SIEM queries (CrowdStrike LogScale / CQL and generic Splunk-style examples) implementing the same logic. Every rule is mapped to MITRE ATT&amp;CK.</p>
+        <ul class="tags">
+          <li>Sigma</li><li>LogScale / CQL</li><li>Threat Hunting</li><li>MITRE ATT&amp;CK</li>
+        </ul>
+        <p class="project-status">Validated locally (YAML + JSONL parse, required fields, unique UUIDs). Not executed in a live SIEM — no tenant was available.</p>
+      </article>
+
+      <article class="project-card">
+        <h3><a href="https://github.com/mizanurhtx/Incident-Response-and-DFIR-Lab">Incident Response and Digital Forensics Lab</a></h3>
+        <p>A hands-on training lab built on fully synthetic evidence: eight incident scenarios, each with the same 17-section structure, an alert, synthetic logs and evidence, IOCs, a timeline, MITRE ATT&amp;CK mapping, root-cause analysis, and containment and recovery recommendations. Includes parseable evidence files (JSONL and CSV), a timeline method, a free-tools-only lab setup, and a worked example final report for Scenario 01.</p>
+        <ul class="tags">
+          <li>DFIR</li><li>Timelines</li><li>Evidence Handling</li><li>NIST SP 800-86</li>
+        </ul>
+        <p class="project-status">Synthetic evidence only. No live incident was investigated; no real malware is included.</p>
+      </article>
+
+      <article class="project-card">
+        <h3><a href="https://github.com/mizanurhtx/Python-Security-Automation">Python Security Automation</a></h3>
+        <p>Six defensive Python tools a SOC analyst can run without an API key, a cloud account, or any third-party service: file hashing, IOC extraction, auth-log brute-force analysis, local IP reputation enrichment, security report generation, and file integrity monitoring. Standard library only, with a pytest suite and CI.</p>
+        <ul class="tags">
+          <li>Python</li><li>pytest</li><li>Ruff</li><li>Bandit</li>
+        </ul>
+        <p class="project-status"><strong>53 tests passing</strong>, Ruff clean, Bandit 0 issues. CI runs pytest, Ruff, and Bandit on every push.</p>
+      </article>
+
+      <article class="project-card">
+        <h3><a href="https://github.com/mizanurhtx/Azure-Cloud-Security-Lab">Azure and Entra ID Cloud Security Lab</a></h3>
+        <p>A secure small-scale Azure landing zone, designed end to end: hub-and-spoke networking, least-privilege RBAC, MFA and Conditional Access, Privileged Identity Management, diagnostic logging, Defender for Cloud, audit-only Azure Policy definitions, and Terraform/Bicep examples with secure defaults. Includes a repeatable cloud security assessment checklist mapped to the Microsoft Cloud Security Benchmark and CIS.</p>
+        <ul class="tags">
+          <li>Azure</li><li>Entra ID</li><li>Terraform</li><li>Azure Policy</li>
+        </ul>
+        <p class="project-status">Design only — nothing was deployed and no tenant was accessed. Terraform example validated with <code>terraform validate</code>; policies are audit-only.</p>
+      </article>
+
+      <article class="project-card">
+        <h3><a href="https://github.com/mizanurhtx/AI-Cybersecurity-Automation">AI Cybersecurity and SOC Automation</a></h3>
+        <p>Six AI-assisted SOC modules — alert summarisation, phishing analysis, threat-intelligence enrichment, incident-report generation, investigation assistance, and a controlled orchestration workflow. The default engine is deterministic and rule-based: no external model, no API key, no data leaving the machine. Every output carries confidence, uncertainty, cited evidence, and a human-review flag, and eight high-impact actions are blocked in code. Prompt-injection defences are layered and measured.</p>
+        <ul class="tags">
+          <li>AI / LLM Safety</li><li>Human-in-the-Loop</li><li>Python</li><li>JSON Schema</li>
+        </ul>
+        <p class="project-status"><strong>38 tests passing</strong>, evaluation harness 20/20 checks, injection resistance 9/9. No autonomous containment, ever.</p>
+      </article>
+
+      <article class="project-card">
+        <h3><a href="https://github.com/mizanurhtx/SOC-Operations-Dashboard">SOC Operations Dashboard</a></h3>
+        <p>Flask alert-queue dashboard: KPIs, severity and status filters, alert detail with event timeline, seeded with 200 synthetic alerts.</p>
+        <ul class="tags">
+          <li>SOC</li><li>Dashboard</li><li>Flask</li><li>SQLite</li>
+        </ul>
+        <p class="project-status"><strong>14 tests passing.</strong> Docker image defined (not yet built).</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div>
+        <h3>Security operations</h3>
+        <p>SOC monitoring &amp; triage, incident response, threat hunting, vulnerability management, evidence handling, MITRE ATT&amp;CK</p>
+      </div>
+      <div>
+        <h3>Platforms &amp; tools</h3>
+        <p>CrowdStrike Falcon, CrowdStrike LogScale / Next-Gen SIEM, Microsoft Defender, Microsoft Entra ID, Microsoft Azure, Microsoft Purview, Tenable, Proofpoint, Cisco Umbrella, Palo Alto Networks</p>
+      </div>
+      <div>
+        <h3>Detection</h3>
+        <p>Sigma, SIEM query languages, log analysis, IOC handling</p>
+      </div>
+      <div>
+        <h3>Development &amp; automation</h3>
+        <p>Python, Git, GitHub Actions, PowerShell, Bash</p>
+      </div>
+      <div>
+        <h3>Frameworks</h3>
+        <p>NIST CSF 2.0, NIST SP 800-61 Rev. 3, NIST SP 800-53 Rev. 5, CIS Controls v8.1, OWASP Top 10, Microsoft Cloud Security Benchmark</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="section">
+    <h2>Certifications</h2>
+    <ul class="cert-list">
+      <li><strong>CompTIA Security+</strong></li>
+      <li><strong>Certified Ethical Hacker (CEH)</strong></li>
+      <li><strong>Cisco Certified Network Associate (CCNA)</strong></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Open to Cybersecurity Engineering, Tier 2/3 SOC, Detection Engineering, Cloud Security, and AI Cybersecurity Automation roles.</p>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/mrahmanhtx">LinkedIn — linkedin.com/in/mrahmanhtx</a></li>
+      <li><a href="https://github.com/mizanurhtx">GitHub — github.com/mizanurhtx</a></li>
+      <li>Houston, TX</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Mizanur Rahman — Cybersecurity Engineering Portfolio. MIT licensed. All logs, accounts, hosts, and indicators in the projects are synthetic.</p>
+  <p>This site is plain HTML and CSS. No frameworks, no tracking, no external requests.</p>
+</footer>
+
+</body>
+</html>
