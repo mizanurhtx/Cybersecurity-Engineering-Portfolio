@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check every repository link in README.md points at a real repository.
 
-The central README links out to the six project repositories (plus the
-profile repo). A link that 404s makes the portfolio look abandoned, so
-this script verifies each one.
+The central README links out to the seven project repositories. A link
+that 404s makes the portfolio look abandoned, so this script verifies
+each one.
 
 How it verifies depends on where it runs:
   - Locally (the full portfolio tree is checked out): it checks that the
@@ -36,6 +36,7 @@ EXPECTED = {
     "Python-Security-Automation",
     "Azure-Cloud-Security-Lab",
     "AI-Cybersecurity-Automation",
+    "SOC-Operations-Dashboard",
 }
 
 

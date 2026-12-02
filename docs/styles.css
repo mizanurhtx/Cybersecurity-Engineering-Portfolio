@@ -140,7 +140,6 @@ main { max-width: 1020px; margin: 0 auto; padding: 0 1.25rem; }
 .project-card p { margin: 0 0 0.9rem; font-size: 0.95rem; color: var(--text); }
 .project-card p:last-child { margin-bottom: 0; }
 
-.project-card.in-progress { border-style: dashed; }
 
 .tags {
   list-style: none;

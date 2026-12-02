@@ -25,5 +25,4 @@ or CDNs, so it works offline and loads the same everywhere.
 Edit `index.html` / `styles.css` and push. GitHub Pages rebuilds
 automatically on every push to `main`. Keep every claim on the site
 verifiable in the linked repositories — no invented features, test
-counts, or results. The SOC Operations Dashboard card is marked
-"In progress" until that repository is finished.
+counts, or results.

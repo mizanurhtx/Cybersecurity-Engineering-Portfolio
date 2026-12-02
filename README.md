@@ -1,13 +1,15 @@
 # Cybersecurity Engineering Portfolio
 
-A professional portfolio of six independent, practical cybersecurity engineering
+A professional portfolio of seven independent, practical cybersecurity engineering
 projects — SOC operations, detection engineering, incident response and forensics,
-Python security automation, Azure cloud security, and AI-assisted SOC automation.
+Python security automation, Azure cloud security, AI-assisted SOC automation,
+and a SOC operations dashboard.
 
 **Owner:** Mizanur Rahman — Cybersecurity professional
 **Certifications:** CompTIA Security+ · CEH · CCNA
-**Status:** All 6 projects + central portfolio built locally and READY FOR APPROVAL (2026-12-01). Not published — awaiting your approval + `gh auth login`.
-Repositories are not yet published to GitHub; publication requires the owner's approval.
+**Status:** All 7 projects + central portfolio published on GitHub under
+[mizanurhtx](https://github.com/mizanurhtx) (2026-12-01), with CI passing on
+every project repository.
 
 > **A note on honesty.** Every project states plainly what it is: what was implemented
 > and tested, what is documentation only, what is simulated with synthetic data, and
@@ -22,7 +24,7 @@ Repositories are not yet published to GitHub; publication requires the owner's a
 | 1 | SOC Operations and Incident Response Playbooks | [SOC-Operations-and-Playbooks](https://github.com/mizanurhtx/SOC-Operations-and-Playbooks) | 12 incident response playbooks, templates, severity & escalation matrices | Published — CI + playbook validator, 7 tests |
 | 2 | SIEM Detection Engineering and Threat Hunting | [SIEM-Detection-Engineering](https://github.com/mizanurhtx/SIEM-Detection-Engineering) | Sigma rules, CrowdStrike LogScale queries, threat hunts, synthetic test data | Published — CI + Sigma validator, 10 tests |
 | 3 | Incident Response and Digital Forensics Lab | [Incident-Response-and-DFIR-Lab](https://github.com/mizanurhtx/Incident-Response-and-DFIR-Lab) | 8 investigation scenarios with synthetic evidence and timelines | Published — CI + timeline builder, 6 tests |
-| 4 | Python Security Automation | [Python-Security-Automation](https://github.com/mizanurhtx/Python-Security-Automation) | 6 defensive Python tools, pytest suite, CI | Published — 53 tests, Ruff & Bandit clean |
+| 4 | Python Security Automation | [Python-Security-Automation](https://github.com/mizanurhtx/Python-Security-Automation) | 6 defensive Python tools, pytest suite, CI | Published — 56 tests, Ruff & Bandit clean |
 | 5 | Azure and Entra ID Cloud Security Lab | [Azure-Cloud-Security-Lab](https://github.com/mizanurhtx/Azure-Cloud-Security-Lab) | Landing-zone design, identity security, IaC, policy | Published — CI + policy validator, 8 tests |
 | 6 | AI Cybersecurity and SOC Automation | [AI-Cybersecurity-Automation](https://github.com/mizanurhtx/AI-Cybersecurity-Automation) | Alert summarisation, phishing analysis, enrichment, human-in-the-loop orchestration | Published — 38 tests, evaluation 20/20 |
 | 7 | SOC Operations Dashboard | [SOC-Operations-Dashboard](https://github.com/mizanurhtx/SOC-Operations-Dashboard) | Flask alert-queue dashboard: KPIs, filters, alert detail, 200 synthetic alerts | Published — 14 tests, CI |
@@ -32,10 +34,11 @@ Local copies live in this workspace under the sibling project folders.
 
 ## Architecture
 
-The six projects are conceptually connected but independently usable. A detection
+The seven projects are conceptually connected but independently usable. A detection
 from Project 2 can trigger a playbook from Project 1; a scenario from Project 3
 can be investigated with the tools from Project 4; the AI modules in Project 6
-assist — never replace — the analyst workflow defined in Project 1.
+assist — never replace — the analyst workflow defined in Project 1; and Project 7
+gives that workflow a queue to work from.
 
 ```mermaid
 flowchart TD
@@ -48,6 +51,8 @@ flowchart TD
     D --> H[Project 6: AI-assisted analysis]
     H --> I[Human analyst review & approval]
     I --> D
+    D --> K[Project 7: SOC Dashboard queue]
+    K --> D
     J[Project 5: Azure & Entra ID security] --> A
     J --> D
 ```
@@ -102,6 +107,16 @@ controlled orchestration workflow — with JSON schema validation, prompt templa
 audit logging, prompt-injection defences, and a documented human-in-the-loop
 approval model. No autonomous destructive actions, ever.
 
+### Project 7 — SOC Operations Dashboard
+
+A working Flask web app for the alert queue: an overview with KPIs and
+server-side SVG charts, a filterable alerts table, and a detail page per alert
+with an event timeline. SQLite storage seeded by a deterministic generator
+(200 synthetic alerts across 14 days, real MITRE ATT&CK technique IDs),
+14 pytest tests, and GitHub Actions CI. The Docker image is defined but not
+yet built, and there is no screenshot yet — both are stated in the project's
+TESTING.md, not hidden.
+
 ## Skills Demonstrated
 
 - SOC operations, triage, and incident response (NIST SP 800-61 Rev. 3)
@@ -122,7 +137,11 @@ Cybersecurity-Engineering-Portfolio/
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
-└── SOURCES.md         # authoritative references with verification dates
+├── SOURCES.md         # authoritative references with verification dates
+├── docs/              # GitHub Pages site (index.html, styles.css)
+├── tools/
+│   └── check_links.py # verifies every repo link in README.md
+└── .github/workflows/ci.yml   # link checker, runs on every push
 ```
 
 Each project repository follows the same conventions, adapted to its content.

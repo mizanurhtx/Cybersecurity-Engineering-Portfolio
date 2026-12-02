@@ -23,9 +23,9 @@ publicly before the issue has been addressed.
 
 ## Repository Hygiene
 
-- No secrets are committed. Example configuration uses `.env.example` files
-  with placeholder values only.
+- No secrets are committed. Example configuration, where present, uses
+  `.env.example` files with placeholder values only.
 - Dependencies are pinned or constrained and reviewed with Dependabot where
   applicable.
-- GitHub secret scanning and push protection should be enabled on the published
-  repository (a post-publication step for the owner).
+- GitHub secret scanning and push protection are enabled on the published
+  repositories, along with Dependabot alerts.
