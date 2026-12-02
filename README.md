@@ -57,6 +57,10 @@ flowchart TD
     J --> D
 ```
 
+![How the seven projects connect](docs/images/portfolio-map.png)
+
+*Rendered from the Mermaid diagram above — telemetry flows through detection, triage, playbooks, and the dashboard queue, with the Azure lab feeding telemetry and the AI modules assisting the analyst.*
+
 ## Project Summaries
 
 ### Project 1 — SOC Operations and Incident Response Playbooks
@@ -114,8 +118,11 @@ server-side SVG charts, a filterable alerts table, and a detail page per alert
 with an event timeline. SQLite storage seeded by a deterministic generator
 (200 synthetic alerts across 14 days, real MITRE ATT&CK technique IDs),
 14 pytest tests, and GitHub Actions CI. The Docker image is defined but not
-yet built, and there is no screenshot yet — both are stated in the project's
-TESTING.md, not hidden.
+yet built — stated in the project's TESTING.md, not hidden.
+
+![SOC Operations Dashboard overview](docs/images/alert-queue.png)
+
+*The live dashboard overview: 200 synthetic alerts, KPIs, severity breakdown, and top MITRE ATT&CK techniques. Screenshot of the running Flask app.*
 
 ## Skills Demonstrated
 
