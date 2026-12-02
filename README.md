@@ -14,7 +14,7 @@ every project repository.
 > **A note on honesty.** Every project states plainly what it is: what was implemented
 > and tested, what is documentation only, what is simulated with synthetic data, and
 > what is planned. Nothing here claims production use, live-environment testing, or
-> results that were not measured. See `ROADMAP.md` (portfolio root) and each project's
+> results that were not measured. See [ROADMAP.md](ROADMAP.md) and each project's
 > `TESTING.md` for the classification of every feature.
 
 ## Projects at a Glance
