@@ -169,6 +169,19 @@ feature as *implemented and tested*, *implemented but not fully tested*,
 are **documentation only** (reviewed, not exercised in a live incident) — that is
 stated in each playbook, not hidden.
 
+## Demonstrations and Audit Documents
+
+Every project has a reproducible demonstration with synthetic data —
+see [DEMONSTRATION_INDEX.md](DEMONSTRATION_INDEX.md) for the full list
+with run commands. Audit documents for the 2026-12-01 targeted
+remediation (branch `remediation-2026-12-01`): the
+[remediation report](PORTFOLIO_REMEDIATION_REPORT.md) (findings,
+fixes, remaining issues), the [test report](TEST_REPORT.md) (139 tests
+passing, scanner results, limitations), and the
+[change summary](CHANGE_SUMMARY.md) (per-repo changes; PRs not yet
+created). The master audit is in [PORTFOLIO_AUDIT.md](PORTFOLIO_AUDIT.md),
+and the roadmap is in [ROADMAP.md](ROADMAP.md).
+
 ## Security
 
 See [SECURITY.md](SECURITY.md). No secrets, credentials, real personal data, or

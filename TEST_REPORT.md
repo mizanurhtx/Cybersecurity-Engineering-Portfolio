@@ -1,150 +1,155 @@
-# Test Report — Portfolio Audit 2026-12-01
+# Test Report — Targeted Remediation, 2026-12-01
 
-**Date:** 2026-12-01 (America/Chicago)
-**Scope:** All 7 project repositories at https://github.com/mizanurhtx
-**Result:** 139 tests passing, 0 failed, 0 skipped, 0 errors — verified by
-running every suite locally. CI is green on the latest pushed heads for
-the previously pushed changes; the CI hardening changes made in this
-master audit are validated locally only and their GitHub runs are pending
-the next push (see §5).
+Branch: `remediation-2026-12-01` (not merged; PRs not yet created).
+Review date: 2026-12-01 (America/Chicago).
 
-## 1. Test environment
+This report overwrites the master-audit TEST_REPORT.md with this round's
+results. Every test below was executed on 2026-12-01; nothing is carried
+forward as a claim without a run behind it. Earlier Dec 1 scanner results
+that were not re-run this round are labelled as such.
 
-- **OS:** Linux (VM)
-- **Python:** 3.12.3
-- **pytest:** 9.2.0
-- **Ruff:** 0.17.6
-- **Bandit:** 1.9.4
-- **pip-audit:** 2.10.1
-- **gitleaks:** 8.24.3
-- **Terraform:** 1.9.8 (downloaded binary; `fmt` + `validate` only)
-- **Node:** 24.22.1, **Playwright + Chromium headless shell** (render
-  pipeline for screenshots/diagrams only — not a test tool)
-- **Each repository has its own `.venv`** with the pinned dev
-  requirements installed. Tests were run from the portfolio root as
-  `<repo>/.venv/bin/python -m pytest <repo>/tests/ -q`.
+## 1. Environment
 
-No Docker, no Azure CLI, no LogScale tenant, and no live browser-based
-visual check of Mermaid rendering on GitHub were available in this
-environment. Those limitations are listed in §6.
+| Item | Version |
+|---|---|
+| OS | Linux (build host) |
+| Python | 3.12.3 |
+| pytest | 9.2.0 |
+| Ruff | 0.17.6 |
+| Bandit | 1.9.4 |
+| pip-audit | 2.10.1 |
+| gitleaks | 8.24.3 |
+| Terraform | 1.9.8 |
+| Bicep CLI | 0.49.2 |
+| Checkov | 3.4.14 |
+| pySigma / backend-splunk / sigma-cli | 2.2.0 / 3.0.1 / 4.1.0 |
 
-## 2. Test results by repository
+Each repo has its own `.venv`; dependencies were installed from that
+repo's pinned requirements file. The exact commands are in §2.
 
-| Repository | Command | Passed | Failed | Skipped | Errors | Notes |
+## 2. Test suites — all re-run this round
+
+| Repo | Command | Passed | Failed | Skipped | Errors | Time |
 |---|---|---|---|---|---|---|
-| SOC-Operations-and-Playbooks | `.venv/bin/python -m pytest tests/ -q` | 7 | 0 | 0 | 0 | Plus `tools/playbook_check.py` 12/12 playbooks passed; `tools/check_structure.py` all 12 have 24 sections; markdownlint 0 issues in 30 files |
-| SIEM-Detection-Engineering | `.venv/bin/python -m pytest tests/ -q` | 10 | 0 | 0 | 0 | 7 validator tests + 3 structural tests. Plus `tools/sigma_validate.py` 15/15 rules passed; `tools/validate.py` 5/5 datasets passed; `test_detections.py` all PASS (auth 16, PowerShell 6, DNS 6, process 3, cloud MFA failures 4, unusual-country sign-ins 7) |
-| Incident-Response-and-DFIR-Lab | `.venv/bin/python -m pytest tests/ -q` | 6 | 0 | 0 | 0 | Plus `tools/timeline_builder.py` 102 events; `tools/check_structure.py` all 8 scenarios have 17 sections; all evidence JSON/CSV files parse |
-| Python-Security-Automation | `.venv/bin/python -m pytest tests/ -q` | 56 | 0 | 0 | 0 | Was 53; 3 new tests cover the file-integrity fixes (re-baseline over the same path, baseline exclusion, compare exclusion). `scripts/run-samples.sh` exit 0, "All six tools ran successfully" |
-| Azure-Cloud-Security-Lab | `.venv/bin/python -m pytest tests/ -q` | 8 | 0 | 0 | 0 | Plus `tools/policy_validate.py` 3/3 policies passed; `tools/validate.py` all 3 policy definitions parse and are audit-only; Policy JSONs parse OK |
-| AI-Cybersecurity-Automation | `.venv/bin/python -m pytest tests/ -q` | 38 | 0 | 0 | 0 | Plus evaluation harness re-run: 20/20 checks, 0 processing failures; `evaluation-report.md` byte-identical after re-run (deterministic); injection resistance 9/9 |
-| SOC-Operations-Dashboard | `.venv/bin/python -m pytest tests/ -q` | 14 | 0 | 0 | 0 | Plus live server check: `/`, `/alerts`, `?severity=Critical`, `?status=Closed`, `?q=WS-`, `/alerts/1` all 200; `/alerts/99999` 404; `/static/style.css` 200. Generator run twice → byte-identical DBs; event_count mismatches 0 |
+| SOC-Operations-and-Playbooks | `python -m pytest -q` | 7 | 0 | 0 | 0 | 0.03s |
+| SIEM-Detection-Engineering | `python -m pytest -q` | 10 | 0 | 0 | 0 | 0.20s |
+| Incident-Response-and-DFIR-Lab | `python -m pytest -q` | 6 | 0 | 0 | 0 | 0.08s |
+| Python-Security-Automation | `python -m pytest -q` | 56 | 0 | 0 | 0 | 0.15s |
+| Azure-Cloud-Security-Lab | `python -m pytest -q` | 8 | 0 | 0 | 0 | 0.03s |
+| AI-Cybersecurity-Automation | `python -m pytest -q` | 38 | 0 | 0 | 0 | 0.05s |
+| SOC-Operations-Dashboard | `python -m pytest -q` | 14 | 0 | 0 | 0 | 0.72s |
 | **Total** | | **139** | **0** | **0** | **0** | |
 
-## 3. Linting and static analysis
+No test failed. No test was skipped. No test assertion was changed to
+obtain these counts. CI runs the same `python -m pytest -q` command in
+every repo (SOC and SIEM gained their pytest steps in the master audit;
+verified green on `main` after the Dec 1 merge).
 
-| Check | Command / tool | Result |
+### What the suites cover
+
+- **Python (56):** unit, edge-case, invalid-input, and error-handling
+  tests for all six tools, including the file-integrity re-baseline fix
+  (3 tests added Dec 1; the earlier "53 tests" count was the pre-fix
+  total and is now historical only).
+- **AI (38):** orchestrator, schemas, summarizer, phishing analyzer,
+  injection resistance (9/9), malformed input (4/4), benign input (3/3).
+- **SIEM (10):** Sigma rule structure, detection logic, and the demo
+  detection runner against synthetic + negative events (9/9 no alert).
+- **Azure (8):** policy JSON parsing and validator checks.
+- **Dashboard (14):** routes, severity filter, alert detail + timeline,
+  404 handling.
+- **DFIR (6):** timeline builder merging, sorting, scenario filtering.
+- **SOC (7):** playbook structure checks.
+
+## 3. Demonstration runs (this round)
+
+| Demo | Command | Result |
 |---|---|---|
-| Python lint | `ruff check src tests` (Python, AI) | All checks passed |
-| Python formatting | `ruff format --check` (Python, AI) | Python: 10 files formatted, clean. AI: 19 files formatted, clean. (Python previously failed on 8 files; fixed in Round 1) |
-| Security lint | `bandit -r src -ll` (Python, AI) | Exit 0, 0 issues |
-| Terraform | `terraform fmt -check` and `terraform validate` (1.9.8) | Pass (recorded 2026-12-01; binary downloaded for the check) |
-| Markdown | markdownlint (SOC) | 0 issues in 30 files |
-| Links | `tools/check_links.py` (central) | All 7 project repos verified, exit 0, no warnings |
-| Code fences | Fence parity check on edited `.md` files (DFIR, Azure) | Even counts everywhere |
+| Python tools | `bash scripts/run-samples.sh` | All six tools ran successfully (verbatim output in `docs/demonstrations/python-tools-demo.md`) |
+| DFIR timeline | `python tools/timeline_builder.py --scenario 01` | 13 events; full run 102 events merged across six evidence files |
+| SIEM detection | `python tools/demo_detection.py` | Exit 0; 3 demos + 9/9 negative cases with no alert |
+| Azure validation | `terraform fmt -check`, `terraform init -backend=false`, `terraform validate`, `bicep build`, `bicep lint` | fmt clean; validate "Success!"; Bicep build+lint pass on both files |
+| Dashboard walkthrough | `python app.py`, then browser/curl checks | KPIs 200 total / 124 open or investigating; severity filter; alert #1 detail + timeline; 404 for `/alerts/99999` |
+| AI SOC workflow | evaluation + workflow run | Injection 9/9, benign 3/3, malformed 4/4, 0 failures |
 
-## 4. Security scan results
+## 4. Scanner results
 
-| Scan | Tool / method | Scope | Result |
+### Re-run this round
+
+| Tool | Version | Command | Result |
 |---|---|---|---|
-| Secret scan (working tree + local history) | gitleaks 8.24.3 | All 9 repositories | 0 findings |
-| Secret scan (GitHub) | GitHub secret-scanning API | All 9 repositories | 0 open alerts |
-| Dependency vulnerabilities | pip-audit 2.10.1 | Every requirements file and installed venv | No known vulnerabilities |
-| `.env` files | Manual check | All 9 repositories | Only `AI-Cybersecurity-Automation/.env.example`, with an empty key value |
-| Real IPs / emails in data | Manual check | All repositories | Only TEST-NET/documentation IP ranges; only the user's own mrahmanhtx@gmail.com |
-| Python code audit | Manual review (Round 1) | Python-Security-Automation, AI-Cybersecurity-Automation | No hardcoded credentials, unsafe deserialization, command injection, path traversal, or insecure HTTP |
+| gitleaks | 8.24.3 | `gitleaks dir <repo>` × 9 repos | **No leaks found** in every repo |
+| pip-audit | 2.10.1 | `pip-audit -r <requirements file>` × 7 files | **No known vulnerabilities found** in every file |
 
-No real secret was found, so no revocation or history remediation was
-needed. If a secret is ever found in future, do not print it: identify
-the file and location only, revoke/rotate it, and note that deleting it
-from the latest commit does not invalidate an exposed credential.
+### From the Dec 1 master audit (not re-run this round)
 
-## 5. CI/CD status
+| Tool | Version | Result |
+|---|---|---|
+| gitleaks (working tree + local history) | 8.24.3 | 0 findings |
+| GitHub secret-scanning API (all 9 repos) | — | 0 open alerts |
+| pip-audit (all requirements files + installed venvs) | 2.10.1 | No known vulnerabilities |
 
-GitHub Actions status on the latest pushed heads (verified via the API
-on 2026-12-01):
+Note: the Azure CI workflow gained a pinned Bicep build+lint step this
+round. That step has been verified locally with the standalone Bicep CLI
+0.49.2, but it has **not run on GitHub yet** — the remediation branch
+has not been pushed, so no CI run exists for it. It will be proven by
+the PR when it is opened. Nothing else in the dependency or workflow
+files changed since the master audit.
 
-- SOC-Operations-and-Playbooks: CI success, Markdown Lint success
-  (previously failing — fixed in Round 1).
-- SIEM-Detection-Engineering: CI success.
-- Incident-Response-and-DFIR-Lab: CI success.
-- Azure-Cloud-Security-Lab: CI success.
-- Python-Security-Automation: CI success.
-- AI-Cybersecurity-Automation: CI success.
-- SOC-Operations-Dashboard: CI success.
-- Cybersecurity-Engineering-Portfolio: CI success, Pages build and
-  deployment success.
+### Azure static validation (this round, Phase 8)
 
-CI hardening made in this master audit (local only, not yet pushed):
-`permissions: contents: read` on all 9 workflows; pytest steps added to
-DFIR, Azure, and SOC CI; SIEM CI now installs from
-`requirements-dev.txt`; `ruff format --check` added to Python CI;
-pip-audit steps (blocking) added to Python, AI, and Dashboard CI; dev
-pins made exact (pytest==9.2.0, ruff==0.17.6, bandit==1.9.4,
-pyyaml==6.0.4, setuptools==80.9.0). All actions were already pinned to
-major versions (checkout@v4, setup-python@v5, setup-terraform@v3,
-markdownlint-cli2-action@v16). These changes must be pushed and their
-workflow runs observed before they are claimed as green.
+| Tool | Version | Command | Result |
+|---|---|---|---|
+| Checkov (Terraform) | 3.4.14 | `checkov -d terraform/` | 38 passed, 3 failed — all 3 with written dispositions (CKV_AZURE_33 scanner limitation, CKV_AZURE_206 LRS accepted lab choice, CKV2_AZURE_1 CMK future work) |
+| Checkov (Bicep) | 3.4.14 | `checkov -d bicep/` | 5 passed, 2 failed — CKV_AZURE_43 documented as a false positive (see `docs/demonstrations/azure-validation.md`) |
+| Terraform | 1.9.8 | `terraform fmt -check`, `terraform validate` | fmt clean; validate "Success!" |
+| Bicep CLI | 0.49.2 | `bicep build`, `bicep lint` on both files | Pass |
 
-## 6. Limitations — what was NOT run or verified
+### Sigma (this round, Phase 7)
 
-- **No Docker.** The dashboard Docker image was never built. The
-  Dockerfile and `DB_PATH` handling were fixed and documented, but the
-  build is untested.
-- **No Azure CLI / subscription.** Bicep templates were never built;
-  Terraform was validated (`fmt` + `validate`) but never applied; no
-  Entra ID, Defender for Cloud, or Key Vault exists.
-- **No LogScale tenant.** The 6 LogScale queries were never executed;
-  they remain labelled illustrative.
-- **No browser-based visual check of Mermaid on GitHub.** Diagram fences
-  are balanced and syntax was reviewed; nobody has opened a SOC playbook
-  on GitHub and confirmed a decision tree renders.
-- **No live-environment testing.** All data is synthetic. No production
-  deployment exists and none is claimed.
-- **No commit-by-commit history audit.** gitleaks scanned local history
-  as present on disk; the scan does not cover history that exists only
-  on GitHub outside the fetched refs.
-- **CI runs for this round's workflow edits are pending the next push.**
-  Local validation only (see §5).
-- **Test counts are a snapshot.** 139 is the measured total on
-  2026-12-01. Any future test added or removed changes the total; the
-  profile and central README must be updated from a fresh run, not from
-  memory.
+| Tool | Version | Result |
+|---|---|---|
+| pySigma / backend-splunk / sigma-cli | 2.2.0 / 3.0.1 / 4.1.0 | Sigma CLI conversion verified; rules validated against synthetic events |
 
-## 7. How to reproduce
+### Not run
 
-From the portfolio root, with each repository's `.venv` active (or using
-the venv's Python directly):
+- **CodeQL** — not run; needs code-scanning setup. Not claimed as passed.
+- **Docker** — no Docker in this environment; the dashboard image was
+  never built. Not claimed as verified.
+- **Bicep deployment / `terraform apply`** — never run; no Azure
+  subscription. Static validation only.
+- **LogScale execution** — no tenant; Sigma rules validated statically
+  and against synthetic events only.
 
-```bash
-SOC-Operations-and-Playbooks/.venv/bin/python -m pytest SOC-Operations-and-Playbooks/tests/ -q
-SIEM-Detection-Engineering/.venv/bin/python -m pytest SIEM-Detection-Engineering/tests/ -q
-Incident-Response-and-DFIR-Lab/.venv/bin/python -m pytest Incident-Response-and-DFIR-Lab/tests/ -q
-Python-Security-Automation/.venv/bin/python -m pytest Python-Security-Automation/tests/ -q
-Azure-Cloud-Security-Lab/.venv/bin/python -m pytest Azure-Cloud-Security-Lab/tests/ -q
-AI-Cybersecurity-Automation/.venv/bin/python -m pytest AI-Cybersecurity-Automation/tests/ -q
-SOC-Operations-Dashboard/.venv/bin/python -m pytest SOC-Operations-Dashboard/tests/ -q
-```
+## 5. CI status
 
-Validators:
+All 8 repos with workflows are **green on `main`** after the Dec 1
+master-audit merge (PR #1 in each repo, verified by head SHA), including
+the SOC markdown-lint workflow (its fix confirmed working after two
+earlier failures). The profile repo has no workflows. The
+`remediation-2026-12-01` branch has not been pushed, so its CI has not
+run yet — that is expected and will be proven by the PRs when they are
+opened.
 
-```bash
-SOC-Operations-and-Playbooks/.venv/bin/python SOC-Operations-and-Playbooks/tools/playbook_check.py
-SIEM-Detection-Engineering/.venv/bin/python SIEM-Detection-Engineering/tools/sigma_validate.py
-Incident-Response-and-DFIR-Lab/.venv/bin/python Incident-Response-and-DFIR-Lab/tools/timeline_builder.py
-Azure-Cloud-Security-Lab/.venv/bin/python Azure-Cloud-Security-Lab/tools/policy_validate.py
-AI-Cybersecurity-Automation/.venv/bin/python AI-Cybersecurity-Automation/evaluations/evaluation.py
-```
+## 6. Limitations
 
-Expected results: 7, 10, 6, 56, 8, 38, 14 tests passed respectively
-(139 total); validators 12/12, 15/15, 102 events, 3/3, 20/20.
+- **No Docker** in this environment: the dashboard image was not built.
+- **No Azure CLI / subscription / tenant**: Bicep was validated with the
+  standalone Bicep CLI; Terraform was validated, never applied; no
+  resource was created.
+- **No LogScale tenant**: Sigma rules were validated with the Sigma CLI
+  and synthetic events, not executed in CrowdStrike Falcon LogScale.
+- **No live LLM provider**: the AI engine is deterministic rules; the
+  API provider is disabled by default.
+- **Local git history is squashed**: each repo's local `.git` holds a
+  single commit (the publish helper pushes one commit per update), so a
+  local history scan covers one snapshot. The published history is
+  covered by GitHub's secret-scanning API (0 open alerts).
+- **Test counts are environment-specific** in one narrow sense: they are
+  the counts for the pinned dependency versions in each repo's
+  requirements file (pytest 9.2.0 etc.). A different pytest version
+  could collect differently; the pins are exact, so the counts are
+  reproducible from the pinned files.
+- **No test was run for invalid model output** in the AI repo (no model
+  output is consumed by design) and the `enrich()` external-failure
+  branch is untested. Both are documented gaps, not hidden ones.
