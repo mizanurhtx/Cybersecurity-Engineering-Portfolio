@@ -3,6 +3,31 @@
 All notable changes to this repository are documented here. Dates are in
 `YYYY-MM-DD` format.
 
+## [1.3.0] — 2026-12-01
+
+Targeted remediation (branch `remediation-2026-12-01`, not merged).
+
+### Added
+
+- `PORTFOLIO_REMEDIATION_REPORT.md` — findings rechecked with verdicts,
+  fixes, evidence, remaining issues (pin-order decision, SIEM
+  brute-force rule fix, AI coverage gaps, dashboard outcome function,
+  Azure customer-managed keys), and items needing user approval.
+- `TEST_REPORT.md` (overwrites the master-audit version) — all 7 suites
+  re-run this round: 139 passed, 0 failed, 0 skipped; gitleaks 8.24.3
+  and pip-audit 2.10.1 re-run clean; Checkov / Bicep / Terraform /
+  Sigma results; limitations.
+- `DEMONSTRATION_INDEX.md` — every demonstration, screenshot set,
+  sample dataset, and demo script in the portfolio, with run commands
+  and known gaps.
+- `CHANGE_SUMMARY.md` — per-repo change list for this remediation
+  (branch, files, reason, tests; PR links TBD — not created yet).
+
+### Changed
+
+- README: new "Demonstrations and Audit Documents" section linking the
+  four reports above.
+
 ## [1.2.0] — 2026-12-01
 
 ### Added
