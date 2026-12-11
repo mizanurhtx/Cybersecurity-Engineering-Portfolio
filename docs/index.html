@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cybersecurity engineering portfolio of Mizanur Rahman — SOC operations, detection engineering, incident response, Python automation, Azure security, and AI-assisted SOC workflows.">
+  <meta name="description" content="Cybersecurity engineering portfolio of Mizanur Rahman — SOC operations, detection engineering, incident response, cloud security, Python automation, and a local SOC automation lab.">
   <title>Mizanur Rahman — Cybersecurity Engineering Portfolio</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -66,7 +66,7 @@
 
       <article class="project-card">
         <h3><a href="https://github.com/mizanurhtx/SIEM-Detection-Engineering">SIEM Detection Engineering and Threat Hunting</a></h3>
-        <p>15 Sigma detection rules covering credential access, execution, persistence, lateral movement, command-and-control, exfiltration, and defence evasion; six hypothesis-driven threat hunts; five synthetic JSONL log datasets with true-positive and benign events; and SIEM queries (CrowdStrike LogScale / CQL and generic Splunk-style examples) implementing the same logic. Every rule is mapped to MITRE ATT&amp;CK.</p>
+        <p>15 Sigma detection rules covering credential access, execution, persistence, lateral movement, command-and-control, exfiltration, and defence evasion; six hypothesis-driven threat hunts; five synthetic JSONL log datasets with true-positive and benign events; and example SIEM queries for CrowdStrike LogScale and Splunk-style searches. Every rule is mapped to MITRE ATT&amp;CK.</p>
         <ul class="tags">
           <li>Sigma</li><li>LogScale / CQL</li><li>Threat Hunting</li><li>MITRE ATT&amp;CK</li>
         </ul>
@@ -101,10 +101,10 @@
       </article>
 
       <article class="project-card">
-        <h3><a href="https://github.com/mizanurhtx/AI-Cybersecurity-Automation">AI Cybersecurity and SOC Automation</a></h3>
-        <p>Six AI-assisted SOC modules — alert summarisation, phishing analysis, threat-intelligence enrichment, incident-report generation, investigation assistance, and a controlled orchestration workflow. The default engine is deterministic and rule-based: no external model, no API key, no data leaving the machine. Every output carries confidence, uncertainty, cited evidence, and a human-review flag, and eight high-impact actions are blocked in code. Prompt-injection defences are layered and measured.</p>
+        <h3><a href="https://github.com/mizanurhtx/AI-Cybersecurity-Automation">SOC Analyst Assistance and Evaluation</a></h3>
+        <p>A deterministic Python engine for drafting alert summaries, assessing phishing indicators, and preparing investigation notes. The default workflow runs locally and sends draft outputs for analyst review.</p>
         <ul class="tags">
-          <li>AI / LLM Safety</li><li>Human-in-the-Loop</li><li>Python</li><li>JSON Schema</li>
+          <li>Fixture Evaluation</li><li>Human-in-the-Loop</li><li>Python</li><li>JSON Schema</li>
         </ul>
         <p class="project-status">The evaluation harness uses bundled examples and the approval path ends at a stub.</p>
       </article>
@@ -169,7 +169,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Mizanur Rahman — Cybersecurity Engineering Portfolio. MIT licensed. All logs, accounts, hosts, and indicators in the projects are synthetic.</p>
+  <p>Mizanur Rahman — Cybersecurity Engineering Portfolio. MIT licensed. Project walkthroughs use synthetic incident and alert data.</p>
   <p>This site is plain HTML and CSS. No frameworks, no tracking, no external requests.</p>
 </footer>
 
