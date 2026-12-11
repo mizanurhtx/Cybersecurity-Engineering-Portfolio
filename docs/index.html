@@ -27,31 +27,33 @@
     <p class="hero-kicker">Cybersecurity Engineering Portfolio</p>
     <h1>Mizanur Rahman</h1>
     <p class="hero-title">SOC Operations &middot; Incident Response &middot; Detection Engineering &middot; Cloud Security &middot; Security Automation</p>
-    <p class="hero-summary">Cybersecurity professional with IT and security experience, focused on security operations, incident response, security monitoring, endpoint protection, vulnerability management, network security, and enterprise security. Building toward Cybersecurity Engineering, Tier 2/3 SOC, Detection Engineering, Cloud Security, and AI Cybersecurity Automation roles.</p>
+    <p class="hero-summary">I build defensive security projects that follow an analyst’s work from alert triage through investigation, escalation, and documentation.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#projects">View the projects</a>
       <a class="btn" href="https://www.linkedin.com/in/mrahmanhtx">LinkedIn</a>
       <a class="btn" href="https://github.com/mizanurhtx">GitHub</a>
     </div>
     <ul class="hero-facts">
-      <li><strong>9</strong> public repositories</li>
-      <li><strong>7</strong> projects</li>
+      <li><strong>8</strong> projects</li>
       <li><strong>Security+</strong> &middot; <strong>CEH</strong> &middot; <strong>CCNA</strong></li>
       <li>Houston, TX</li>
     </ul>
   </section>
 
-  <section id="about" class="section">
-    <h2>About</h2>
-    <p>I work in security operations: triage, investigation, containment, and recovery — and I build the tooling and documentation that makes that work repeatable. This portfolio is the record of that work. Every project states plainly what it is: what was implemented and tested, what is documentation only, what is simulated with synthetic data, and what is still planned. Nothing here claims production use, live-environment testing, or results that were not measured.</p>
-    <p>The seven projects connect but stand alone. A detection from the SIEM project can trigger a playbook from the SOC project; a scenario from the DFIR lab can be investigated with the Python tools; the AI modules assist — never replace — the analyst workflow the playbooks define. The dashboard gives that workflow a queue to work from.</p>
-  </section>
-
   <section id="projects" class="section">
     <h2>Projects</h2>
-    <p class="section-intro">Seven finished projects across nine public repositories. All code, rules, and documentation are open on GitHub.</p>
+    <p class="section-intro">Start with the SOAR workflow, then review the detection, investigation, and automation projects.</p>
 
     <div class="project-grid">
+
+      <article class="project-card">
+        <h3><a href="https://github.com/mizanurhtx/Enterprise-SOC-Automation-SOAR">SOC Automation and SOAR</a></h3>
+        <p>A FastAPI and SQLite reference implementation for authenticated alert intake, deduplication, case correlation, and analyst decisions with audit records.</p>
+        <ul class="tags">
+          <li>SOAR</li><li>FastAPI</li><li>SQLite</li>
+        </ul>
+        <p class="project-status">Runs locally with synthetic telemetry and simulated response actions.</p>
+      </article>
 
       <article class="project-card">
         <h3><a href="https://github.com/mizanurhtx/SOC-Operations-and-Playbooks">SOC Operations and Incident Response Playbooks</a></h3>
@@ -82,11 +84,11 @@
 
       <article class="project-card">
         <h3><a href="https://github.com/mizanurhtx/Python-Security-Automation">Python Security Automation</a></h3>
-        <p>Six defensive Python tools a SOC analyst can run without an API key, a cloud account, or any third-party service: file hashing, IOC extraction, auth-log brute-force analysis, local IP reputation enrichment, security report generation, and file integrity monitoring. Standard library only, with a pytest suite and CI.</p>
+        <p>Six defensive Python tools a SOC analyst can run without an API key, a cloud account, or any third-party service: file hashing, IOC extraction, auth-log brute-force analysis, local IP address classification, security report generation, and file integrity monitoring. Standard library only, with a pytest suite and CI.</p>
         <ul class="tags">
           <li>Python</li><li>pytest</li><li>Ruff</li><li>Bandit</li>
         </ul>
-        <p class="project-status"><strong>56 tests passing</strong>, Ruff clean, Bandit 0 issues. CI runs pytest, Ruff, and Bandit on every push.</p>
+        <p class="project-status">The repository includes pytest, Ruff, and Bandit checks.</p>
       </article>
 
       <article class="project-card">
@@ -104,7 +106,7 @@
         <ul class="tags">
           <li>AI / LLM Safety</li><li>Human-in-the-Loop</li><li>Python</li><li>JSON Schema</li>
         </ul>
-        <p class="project-status"><strong>38 tests passing</strong>, evaluation harness 20/20 checks, injection resistance 9/9. No autonomous containment, ever.</p>
+        <p class="project-status">The evaluation harness uses bundled examples and the approval path ends at a stub.</p>
       </article>
 
       <article class="project-card">
@@ -114,7 +116,7 @@
         <ul class="tags">
           <li>SOC</li><li>Dashboard</li><li>Flask</li><li>SQLite</li>
         </ul>
-        <p class="project-status"><strong>14 tests passing.</strong> Docker image defined (not yet built).</p>
+        <p class="project-status">Runs locally against a reproducible synthetic alert queue.</p>
       </article>
 
     </div>
@@ -157,7 +159,6 @@
 
   <section id="contact" class="section">
     <h2>Contact</h2>
-    <p>Open to Cybersecurity Engineering, Tier 2/3 SOC, Detection Engineering, Cloud Security, and AI Cybersecurity Automation roles.</p>
     <ul class="contact-list">
       <li><a href="https://www.linkedin.com/in/mrahmanhtx">LinkedIn — linkedin.com/in/mrahmanhtx</a></li>
       <li><a href="https://github.com/mizanurhtx">GitHub — github.com/mizanurhtx</a></li>
