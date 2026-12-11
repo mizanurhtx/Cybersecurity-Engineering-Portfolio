@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check every repository link in README.md points at a real repository.
 
-The central README links out to the seven project repositories. A link
+The central README links out to the project repositories. A link
 that 404s makes the portfolio look abandoned, so this script verifies
 each one.
 
@@ -37,6 +37,7 @@ EXPECTED = {
     "Azure-Cloud-Security-Lab",
     "AI-Cybersecurity-Automation",
     "SOC-Operations-Dashboard",
+    "Enterprise-SOC-Automation-SOAR",
 }
 
 
