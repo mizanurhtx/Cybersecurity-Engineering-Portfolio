@@ -183,3 +183,7 @@ MIT — see [LICENSE](LICENSE).
 
 See [SOURCES.md](SOURCES.md) for the authoritative sources behind this portfolio,
 each with publisher, URL, relevant section, and verification date (2026-12-01).
+
+## Enterprise SOC Automation & SOAR
+
+[Enterprise SOC Automation & SOAR](https://github.com/mizanurhtx/Enterprise-SOC-Automation-SOAR) — Python/FastAPI reference implementation for authenticated alert ingestion, deduplication, incident correlation, risk scoring, analyst-approved response simulation and transactional audit records. Synthetic telemetry only; no live containment or production deployment claimed.
