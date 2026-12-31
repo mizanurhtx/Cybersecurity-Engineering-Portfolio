@@ -6,7 +6,7 @@ or CDNs, so it works offline and loads the same everywhere.
 
 ## Files
 
-- `index.html` — the whole site: hero, About, the 7 projects, skills,
+- `index.html` — the landing page with nine projects, skills,
   certifications, contact.
 - `styles.css` — all styling. Dark theme, responsive, system font stack.
 

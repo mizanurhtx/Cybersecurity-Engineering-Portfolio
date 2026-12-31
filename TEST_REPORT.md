@@ -1,5 +1,7 @@
 # Test Report — Portfolio Audit 2026-12-01
 
+> Historical snapshot from December 1, 2026. For the current inventory and verification steps, see [Run and test the labs](VERIFY.md).
+
 **Date:** 2026-12-01 (America/Chicago)
 **Scope:** All 7 project repositories at https://github.com/mizanurhtx
 **Result:** 139 tests passing, 0 failed, 0 skipped, 0 errors — verified by

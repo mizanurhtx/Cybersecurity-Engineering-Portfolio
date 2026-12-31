@@ -1,5 +1,7 @@
 # Remediation Report — Portfolio Audit 2026-12-01
 
+> Historical snapshot from December 1, 2026. For the current inventory and verification steps, see [Run and test the labs](VERIFY.md).
+
 **Date:** 2026-12-01 (America/Chicago)
 **Scope:** All 9 public repositories at https://github.com/mizanurhtx
 **Status of the changes in this report:** Local files only. Nothing has
