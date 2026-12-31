@@ -1,5 +1,7 @@
 # Portfolio Audit — github.com/mizanurhtx
 
+> Historical snapshot from December 1, 2026. For the current inventory and verification steps, see [Run and test the labs](VERIFY.md).
+
 **Audit date:** 2026-12-01 (America/Chicago)
 **Auditor:** Master audit, Stage 1–3 (inventory, source audit, baseline report)
 **Scope:** All 9 public repositories owned by https://github.com/mizanurhtx

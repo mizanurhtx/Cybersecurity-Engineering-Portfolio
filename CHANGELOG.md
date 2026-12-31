@@ -3,6 +3,12 @@
 All notable changes to this repository are documented here. Dates are in
 `YYYY-MM-DD` format.
 
+## 2026-12-31
+
+- Added The Missing Alert and a reproducible verification guide for all nine projects.
+- Added automated checks for project inventory drift, internal site links and assets.
+- Added a read-only GitHub Actions status checker that verifies the current main revision of each project.
+
 ## [1.2.0] — 2026-12-01
 
 ### Added

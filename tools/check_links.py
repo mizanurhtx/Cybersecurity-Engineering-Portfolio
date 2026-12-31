@@ -16,7 +16,6 @@ Usage:
 Exit code 0 when every linked repo is found, 1 otherwise.
 """
 
-import json
 import os
 import re
 import sys
@@ -30,6 +29,7 @@ LINK_RE = re.compile(r"https://github\.com/mizanurhtx/([A-Za-z0-9_.-]+)")
 # add its repo name here and link it from the README. The central repo
 # itself is not in this list — a README does not link to itself.
 EXPECTED = {
+    "The-Missing-Alert",
     "SOC-Operations-and-Playbooks",
     "SIEM-Detection-Engineering",
     "Incident-Response-and-DFIR-Lab",

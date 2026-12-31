@@ -2,20 +2,31 @@
 
 Mizanur Rahman · Houston, TX · [LinkedIn](https://www.linkedin.com/in/mrahmanhtx)
 
-Eight independent projects covering SOC operations, incident response, detection engineering, and defensive automation. Each project README points to a specific artifact or exercise to review.
+Nine defensive security labs covering SOC operations, detection engineering, incident response and automation. Each lab has a reproducible exercise and automated checks.
+
+[Run and test the labs](VERIFY.md) · [Portfolio website](https://mizanurhtx.github.io/Cybersecurity-Engineering-Portfolio/)
+
+**Featured case** · [The Missing Alert](https://github.com/mizanurhtx/The-Missing-Alert)
+
+An analyst expects an alert after eleven failed sign-ins. A renamed field on one record leaves the count at ten. Inspect the excluded event, apply a field mapping and compare the result against the same evidence.
 
 ## Start here
 
 | Project | What to inspect |
 |---|---|
+| [The Missing Alert](https://github.com/mizanurhtx/The-Missing-Alert) | Replay telemetry and export a report that explains a missed detection. |
 | [SOC automation](https://github.com/mizanurhtx/Enterprise-SOC-Automation-SOAR) | Trace a synthetic alert through validation, deduplication, case correlation, and an audited analyst decision. |
 | [SOC triage](https://github.com/mizanurhtx/SOC-Operations-Dashboard) | Filter a seeded Flask alert queue and inspect an alert timeline. |
-| [Detection engineering](https://github.com/mizanurhtx/SIEM-Detection-Engineering) | Review a Sigma rule against labeled authentication logs. |
+| [Detection engineering](https://github.com/mizanurhtx/SIEM-Detection-Engineering) | Replay quiet and alerting controls for a five-minute correlation. |
 | [Incident response](https://github.com/mizanurhtx/Incident-Response-and-DFIR-Lab) | Build a timeline from synthetic evidence and compare it with a worked incident report. |
-| [SOC procedures](https://github.com/mizanurhtx/SOC-Operations-and-Playbooks) | Use a phishing case to work through triage, escalation, and evidence collection. |
+| [SOC procedures](https://github.com/mizanurhtx/SOC-Operations-and-Playbooks) | Validate a shift handoff against the severity and escalation matrices. |
 | [Defensive tooling](https://github.com/mizanurhtx/Python-Security-Automation) | Summarize synthetic logs with a local command-line tool. |
 | [Cloud and identity security](https://github.com/mizanurhtx/Azure-Cloud-Security-Lab) | Validate an audit-only policy and review Azure landing-zone and Entra ID design choices. |
 | [Analyst assistance](https://github.com/mizanurhtx/AI-Cybersecurity-Automation) | Run a local evaluation of deterministic phishing and alert-analysis workflows. |
+
+## Check the current builds
+
+From this repository, run `python tools/check_runs.py` with Python 3.12 and internet access. It checks the latest main commit of every lab against public GitHub Actions results. It does not execute downloaded code. The [verification guide](VERIFY.md) explains the exit codes and how to run each test suite locally.
 
 ## Review an investigation
 
